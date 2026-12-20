@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GetKids · Escala de domingo</title>
+<meta name="claude:search" content="Escala de domingo do ministério infantil GetKids: mostra, mês a mês, qual professor ensina cada classe (3–5, 6–9 e 10–12 anos) em cada domingo. O professor digita o nome para ver os seus domingos, e cada aula tem um espaço para o link do material. Visual alegre em verde-folha, dourado e terracota, com a árvore da igreja no topo, cartões por domingo e o primeiro domingo do mês em destaque. Também chamada de rodízio, escala de professores ou calendário da escola dominical.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#14150f);--ink:light-dark(#2a2410,#f4f0e2);--mute:light-dark(#736a4e,#b8b199);
+--olive:light-dark(#5f7a1c,#2c3614);--leaf:light-dark(#8fa83a,#b5c96a);--trunk:light-dark(#7a5a22,#dcb877);
+--sun:light-dark(#f2b632,#e8b13c);--sunbg:light-dark(#fff6dc,#3a2f12);--terra:light-dark(#d9783a,#ee9c64);
+--hdr:light-dark(#fffbef,#191a12);--dot1:light-dark(#e3ebbf,#2a3017);--dot2:light-dark(#fbe6ab,#33290f);
+--card:light-dark(#ffffff,#1e1f16);--line:light-dark(#ece6cf,#36382a);
+--hot:light-dark(#b23c5e,#f08aa6);--hotbg:light-dark(#fff1f5,#331a26);
+--c1:var(--sun);--c2:var(--leaf);--c3:var(--terra);
+--me:light-dark(#fff0bd,#4a3c12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,"Nunito Sans",sans-serif;line-height:1.05;margin:0;font-weight:600}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header{padding:22px 0 18px;background-color:var(--hdr);background-image:radial-gradient(circle,var(--dot1) 3px,transparent 3.5px),radial-gradient(circle,var(--dot2) 3px,transparent 3.5px);background-size:52px 52px;background-position:8px 8px,34px 34px}
+.hero{display:flex;align-items:center;gap:clamp(14px,4vw,40px)}
+.logo{width:clamp(120px,24vw,220px);height:auto;flex:none;border-radius:50%}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo{background:#f3f1e6;padding:12px}}
+:root[data-theme=dark] .logo{background:#f3f1e6;padding:12px}
+.brand{font-weight:700;font-size:15px;color:var(--trunk)}
+h1{font-size:clamp(44px,8vw,72px);color:var(--trunk);margin:4px 0 2px;font-weight:700}
+.sub{margin:0;font-family:Outfit,sans-serif;font-size:clamp(22px,3.4vw,30px);color:var(--leaf);font-weight:500}
+.band{background:var(--olive);padding:22px 0}
+.top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:stretch}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+.next,.find{background:var(--card);color:var(--ink);border-radius:18px;padding:18px 20px;border-top:7px solid var(--sun)}
+.find{border-top-color:var(--terra)}
+.next h2{font-size:24px;margin-bottom:8px}
+.next .when{font-weight:700;color:var(--mute);font-size:14px}
+.find label{font-family:Outfit,sans-serif;font-size:22px;font-weight:600;display:block;margin-bottom:8px}
+.find input{width:100%;font-size:17px;padding:11px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);min-height:48px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 13px;min-height:40px;cursor:pointer;font-weight:700;font-size:15px}
+.chip:hover{background:var(--sunbg)}
+.chip[aria-pressed=true]{background:var(--olive);color:#fff;border-color:var(--olive)}
+.mine{margin-top:12px;font-size:15px}
+.mine ul{margin:6px 0 0;padding-left:18px}
+.mine ul{list-style:none;padding:0}
+.mine li{margin:0;padding:8px 0;border-top:1px solid var(--line)}
+.mine li:first-child{border-top:0}
+.mine .first{color:var(--hot);font-weight:800}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 18px}
+.tab{flex:none;border:0;background:transparent;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:700;cursor:pointer;font-size:16px;color:var(--mute)}
+.tab[aria-selected=true]{background:var(--olive);color:#fff}
+main{padding:24px 0 40px}
+.mhead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;justify-content:space-between;margin-bottom:6px}
+.mhead h2{font-size:clamp(32px,4.5vw,44px);color:var(--trunk)}
+.copy{border:1.5px solid var(--olive);color:var(--olive);background:transparent;border-radius:10px;padding:8px 14px;min-height:44px;font-weight:700;cursor:pointer}
+:root:not([data-theme=light]) .copy{border-color:light-dark(var(--olive),var(--leaf));color:light-dark(var(--olive),var(--leaf))}
+.team{color:var(--mute);margin:4px 0 18px;font-size:15px}
+.team b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.sun{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px}
+.sun.is1{border-color:var(--hot);background:var(--hotbg)}
+.sun.past{opacity:.5}
+.sun.isnext{box-shadow:0 0 0 4px var(--sun)}
+.sh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.sh h3{font-size:21px}
+.badge{background:var(--hot);color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:3px 10px;white-space:nowrap}
+:root:not([data-theme=light]) .badge{color:light-dark(#fff,#1a1010)}
+.badge.n{background:var(--sun);color:#2a2410}
+.row{display:grid;grid-template-columns:6px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.bar{border-radius:3px}
+.cl{font-size:13px;font-weight:700;color:var(--mute)}
+.who{font-weight:800;font-size:18px;border-radius:6px}
+.who.hl{background:var(--me);padding:0 6px;margin-left:-6px}
+.mat{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:6px}
+.matbtn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;min-height:40px;border-radius:10px;background:var(--olive);color:#fff;font:700 14px "Nunito Sans",sans-serif;text-decoration:none;border:1.5px solid var(--olive);cursor:pointer}
+.matbtn svg{flex:none}
+.matbtn.off{background:var(--sunbg);color:var(--mute);border:1.5px dashed light-dark(#d9cfa8,#5a4f2c)}
+.soon{font-size:13px;font-weight:700;color:var(--mute)}
+.none{color:var(--mute);font-weight:700;padding:10px 0}
+.how{background:var(--olive);color:#fff;padding:30px 0}
+.how h2{font-size:30px;margin-bottom:14px}
+.how ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;list-style:none;padding:0;margin:0}
+.how li{background:var(--card);color:var(--ink);border-radius:14px;padding:14px 16px}
+.how li{border-top:6px solid var(--sun)}
+.how li:nth-child(2){border-top-color:var(--terra)}
+.how li:nth-child(3){border-top-color:var(--leaf)}
+.how li:nth-child(4){border-top-color:var(--hot)}
+.how li b{display:block;font-family:Outfit,sans-serif;font-size:19px;font-weight:600;margin-bottom:4px;color:var(--trunk)}
+footer{padding:18px 0 30px;color:var(--mute);font-size:14px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hero">
+    <img class="logo" src="arvore.webp" alt="Árvore, símbolo da GetChurch" width="381" height="370">
+    <div>
+      <div class="brand">GetChurch · Ministério Infantil</div>
+      <h1>GetKids</h1>
+      <p class="sub">Escala de domingo</p>
+    </div>
+  </div>
+</header>
+<section class="band">
+  <div class="wrap top">
+      <section class="next" id="next" aria-live="polite"></section>
+      <section class="find">
+        <label for="busca">Encontre seus domingos</label>
+        <input id="busca" type="search" placeholder="Digite seu nome" autocomplete="off">
+        <div class="chips" id="chips"></div>
+        <div class="mine" id="mine"></div>
+      </section>
+  </div>
+</section>
+<nav><div class="wrap tabs" id="tabs" role="tablist" aria-label="Meses"></div></nav>
+<main><div class="wrap" id="month"></div></main>
+<section class="how">
+  <div class="wrap">
+    <h2>Como funciona</h2>
+    <ol>
+      <li><b>Rodízio do 1º domingo</b>O primeiro domingo do mês (em vermelho) passa por todos. Ninguém pega o 1º domingo dois meses seguidos.</li>
+      <li><b>Não pode ir?</b>Troque com outro professor da mesma classe e avise a coordenação antes do domingo.</li>
+      <li><b>Material da aula</b>Ao lado do seu nome, toque em “Abrir / baixar material” para abrir o PDF da aula e baixar no celular. Enquanto o material não chega, o botão fica cinza com “em breve”.</li>
+      <li><b>Sem duas semanas seguidas</b>A escala evita que alguém ensine dois domingos seguidos.</li>
+    </ol>
+  </div>
+</section>
+<footer><div class="wrap">Escala atualizada em 19 de dezembro de 2026. Dúvidas ou trocas: fale com a coordenação do GetKids.</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ============ EDITE AQUI ============ */
+const CLASSES = [
+  { id: 'c1', nome: 'Classe 1', idade: '3–5 anos' },
+  { id: 'c2', nome: 'Classe 2', idade: '6–9 anos' },
+  { id: 'c3', nome: 'Classe 3', idade: '10–12 anos' },
+];
+
+// Um domingo por linha. Use "aviso" quando não houver aula.
+const ESCALA = [
+  { data: '2027-01-03', c1: 'Thayane',  c2: 'Carol',   c3: 'Fran' },
+  { data: '2027-01-10', c1: 'Kathleen', c2: 'Sarah',   c3: 'Marco' },
+  { data: '2027-01-17', c1: 'Fran',     c2: 'Rosi',    c3: 'Nagila' },
+  { data: '2027-01-24', c1: 'Carliane', c2: 'Damaris', c3: 'Luciana' },
+  { data: '2027-01-31', c1: 'Thayane',  c2: 'Carol',   c3: 'Marco' },
+
+  { data: '2027-02-07', c1: 'Carliane', c2: 'Damaris', c3: 'Nagila' },
+  { data: '2027-02-14', c1: 'Fran',     c2: 'Sarah',   c3: 'Rosi' },
+  { data: '2027-02-21', c1: 'Kathleen', c2: 'Carol',   c3: 'Luciana' },
+  { data: '2027-02-28', c1: 'Thayane',  c2: 'Damaris', c3: 'Rosi' },
+
+  { data: '2027-03-07', c1: 'Kathleen', c2: 'Sarah',   c3: 'Marco' },
+  { data: '2027-03-14', c1: 'Carliane', c2: 'Rosi',    c3: 'Nagila' },
+  { data: '2027-03-21', c1: 'Fran',     c2: 'Carol',   c3: 'Luciana' },
+  { data: '2027-03-28', c1: 'Kathleen', c2: 'Damaris', c3: 'Nagila' },
+];
+
+// Links do material: data -> classe -> link. Deixe vazio para mostrar o botão cinza "em breve".
+// Exemplo: '2027-01-03': { c1: 'https://...', c2: 'https://...', c3: 'https://...' },
+const MATERIAL = {
+};
+/* ==================================== */
+
+const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const MES3 = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+const days = ESCALA.map(e => {
+  const dt = parse(e.data);
+  return { ...e, dt, y: dt.getFullYear(), m: dt.getMonth(), d: dt.getDate(), first: dt.getDate() <= 7, past: dt < today };
+});
+const months = [];
+for (const x of days) {
+  const key = MES3[x.m] + '-' + x.y;
+  let mo = months.find(o => o.key === key);
+  if (!mo) months.push(mo = { key, y: x.y, m: x.m, days: [] });
+  mo.days.push(x);
+}
+const names = [...new Set(days.flatMap(x => CLASSES.map(c => x[c.id]).filter(Boolean)))].sort((a, b) => a.localeCompare(b, 'pt'));
+const nextDay = days.find(x => !x.past && !x.aviso);
+const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+let me = '';
+try { me = localStorage.getItem('getkids-nome') || ''; } catch (e) {}
+let cur = '';
+
+const dateLong = x => `${x.d} de ${MESES[x.m]}`;
+const matHtml = (x, c) => {
+  const url = MATERIAL[x.data]?.[c.id];
+  const ic = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>';
+  return url && /^https?:\/\//.test(url)
+    ? `<div class="mat"><a class="matbtn" href="${esc(url)}" target="_blank" rel="noopener">${ic}Abrir / baixar material</a></div>`
+    : `<div class="mat"><button class="matbtn off" type="button" data-soon="${esc(c.nome)}">${ic}Abrir / baixar material</button><span class="soon">em breve</span></div>`;
+};
+const isMe = n => me && n && norm(n) === norm(me);
+
+function renderNext() {
+  if (!nextDay) { $('next').innerHTML = '<h2>Próximo domingo</h2><p>A escala ainda não tem domingos futuros.</p>'; return; }
+  $('next').innerHTML = `<div class="when">Próximo domingo${nextDay.first ? ' · 1º domingo do mês' : ''}</div>
+    <h2>${esc(dateLong(nextDay))}</h2>
+    ${CLASSES.map(c => `<div class="row"><span class="bar" style="background:var(--${c.id})"></span>
+      <div><div class="cl">${esc(c.nome)} · ${esc(c.idade)}</div><div class="who${isMe(nextDay[c.id]) ? ' hl' : ''}">${esc(nextDay[c.id] || '—')}</div>${matHtml(nextDay, c)}</div></div>`).join('')}`;
+}
+
+function renderChips() {
+  $('chips').innerHTML = names.map(n => `<button class="chip" type="button" data-n="${esc(n)}" aria-pressed="${isMe(n)}">${esc(n)}</button>`).join('');
+}
+
+function renderMine() {
+  if (!me) { $('mine').innerHTML = ''; return; }
+  const list = days.filter(x => !x.past && !x.aviso && CLASSES.some(c => isMe(x[c.id])));
+  if (!list.length) { $('mine').innerHTML = `<p>Nenhum domingo encontrado para “${esc(me)}”.</p>`; return; }
+  $('mine').innerHTML = `<b>${esc(list.length)} domingo${list.length > 1 ? 's' : ''} para ${esc(names.find(isMe) || me)}:</b><ul>` +
+    list.map(x => { const c = CLASSES.find(c => isMe(x[c.id]));
+      return `<li>${esc(x.d)} ${esc(MES3[x.m])} — ${esc(c.nome)} (${esc(c.idade)})${x.first ? ' <span class="first">1º domingo</span>' : ''}${matHtml(x, c)}</li>`; }).join('') + '</ul>';
+}
+
+function renderTabs() {
+  $('tabs').innerHTML = months.map(o => `<button class="tab" role="tab" type="button" data-k="${o.key}" aria-selected="${o.key === cur}">${esc(MES3[o.m][0].toUpperCase() + MES3[o.m].slice(1))} ${o.y}</button>`).join('');
+}
+
+function renderMonth() {
+  const o = months.find(o => o.key === cur);
+  const team = [...new Set(o.days.flatMap(x => CLASSES.map(c => x[c.id]).filter(Boolean)))].sort((a, b) => a.localeCompare(b, 'pt'));
+  $('month').innerHTML = `<div class="mhead"><h2>${esc(MESES[o.m][0].toUpperCase() + MESES[o.m].slice(1))} ${o.y}</h2>
+      <button class="copy" type="button" id="copy">Copiar para o WhatsApp</button></div>
+    <p class="team"><b>Equipe do mês:</b> ${team.map(esc).join(', ')}</p>
+    <div class="grid">${o.days.map(x => `
+      <article class="sun${x.first && !x.aviso ? ' is1' : ''}${x.past ? ' past' : ''}${x === nextDay ? ' isnext' : ''}">
+        <div class="sh"><h3>Domingo, ${esc(x.d)} ${esc(MES3[x.m])}</h3>
+          ${x === nextDay ? '<span class="badge n">Próximo</span>' : ''}${x.first && !x.aviso ? '<span class="badge">1º domingo</span>' : ''}</div>
+        ${x.aviso ? `<div class="none">${esc(x.aviso)}</div>` :
+          CLASSES.map(c => `<div class="row"><span class="bar" style="background:var(--${c.id})"></span>
+            <div><div class="cl">${esc(c.nome)} · ${esc(c.idade)}</div>
+            <div class="who${isMe(x[c.id]) ? ' hl' : ''}">${esc(x[c.id] || '—')}</div>
+            ${matHtml(x, c)}</div></div>`).join('')}
+      </article>`).join('')}</div>`;
+}
+
+function whatsText(o) {
+  const lines = [`*GetKids · Escala de ${MESES[o.m]} ${o.y}*`, ''];
+  for (const x of o.days) {
+    lines.push(`*${x.d}/${String(x.m + 1).padStart(2, '0')}*${x.first && !x.aviso ? ' (1º domingo)' : ''}`);
+    if (x.aviso) lines.push(x.aviso);
+    else for (const c of CLASSES) lines.push(`${c.nome} (${c.idade}): ${x[c.id] || '—'}`);
+    lines.push('');
+  }
+  lines.push('Não pode ir? Troque com alguém da mesma classe e avise a coordenação.');
+  return lines.join('\n');
+}
+
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove("on"), 3200); }
+
+function setMe(n) {
+  me = n.trim();
+  try { me ? localStorage.setItem('getkids-nome', me) : localStorage.removeItem('getkids-nome'); } catch (e) {}
+  renderNext(); renderChips(); renderMine(); renderMonth();
+}
+
+function go(key, push) {
+  cur = months.some(o => o.key === key) ? key : (months.find(o => nextDay && o.y === nextDay.y && o.m === nextDay.m) || months[months.length - 1]).key;
+  renderTabs(); renderMonth();
+  if (push && location.hash !== '#' + cur) history.replaceState(null, '', '#' + cur);
+}
+
+$('busca').value = me;
+$('busca').addEventListener('input', e => setMe(e.target.value));
+$('chips').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  const n = isMe(b.dataset.n) ? '' : b.dataset.n;
+  $('busca').value = n; setMe(n);
+});
+$('tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) go(b.dataset.k, true); });
+$('tabs').addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  const i = months.findIndex(o => o.key === cur) + (e.key === 'ArrowRight' ? 1 : -1);
+  if (months[i]) { go(months[i].key, true); $('tabs').querySelector('[aria-selected=true]').focus(); }
+});
+$('month').addEventListener('click', async e => {
+  if (!e.target.closest('#copy')) return;
+  try { await navigator.clipboard.writeText(whatsText(months.find(o => o.key === cur))); toast('Escala copiada. É só colar no grupo.'); }
+  catch (err) { toast('Não foi possível copiar neste aparelho.'); }
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-soon]'); if (!b) return;
+  toast('O material desta aula ainda não foi adicionado. Em breve estará aqui.');
+});
+addEventListener('hashchange', () => go(location.hash.slice(1), false));
+addEventListener('claude:export', e => e.detail.setRows('#month', days.map(x => ({
+  Data: x.data, ...Object.fromEntries(CLASSES.map(c => [`${c.nome} (${c.idade})`, x.aviso || x[c.id] || ''])),
+  '1º domingo': x.first ? 'sim' : '', Material: CLASSES.map(c => MATERIAL[x.data]?.[c.id] || '').filter(Boolean).join(' ')
+}))));
+
+renderNext(); renderChips(); renderMine();
+go(location.hash.slice(1), false);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
